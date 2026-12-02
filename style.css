@@ -30,7 +30,7 @@ body {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 10px;
-  border-bottom: 3px solid brown;
+  border-bottom: 3px solid rgb(118, 48, 133);
   width: 100%;
 }
 
@@ -45,6 +45,9 @@ button {
 } #brown-button:hover {
   background-color: #91807e;
 }
+#rainbow-button:hover {
+  background-color: violet;
+}
 
 #blue-horse {
   grid-column: 1;
@@ -55,9 +58,12 @@ button {
 #brown-horse {
   grid-column: 1;
 }
+#rainbow-horse {
+  grid-column: 1;
+}
 
 #winner {
-  background-color: gold;
+  background-color: rgb(250, 232, 129);
   font-size: 100px;
   margin-top: 100px;
   padding: 10px;
