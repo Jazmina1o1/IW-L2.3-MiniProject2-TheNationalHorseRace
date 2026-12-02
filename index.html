@@ -10,10 +10,20 @@
   <body>
     <div class="container">
       <h1>The National Horse Race</h1>
-      <button id="steps-button">Steps</button>
-      <div id="steps"></div>
-      <button id="color-button">Color</button>
-      <div id="chosen-horse"></div>
+      <div class="controls">
+        <div class="control">
+          <button id="steps-button">Steps</button>
+          <div id="steps"></div>
+        </div>
+        <div class="control">
+          <button id="color-button">Color</button>
+          <div id="chosen-horse"></div>
+        </div>
+        <div class="control">
+          <button id="magic-button">Magic Boost</button>
+          <div id="magic-result" aria-live="polite" aria-atomic="true"></div>
+        </div>
+      </div>
       <div class="section">
         <div class="horse">
           <button id="blue-button" value="blue" aria-label="Advance blue horse">Run!</button>
@@ -35,6 +45,7 @@
 
       <div id="winner" aria-live="assertive" aria-atomic="true"></div>
       <button id="restart-button" style="display: none">Restart Game</button>
+      <div id="confetti" aria-hidden="true"></div>
     </div>
 
     <script src="script.js"></script>
