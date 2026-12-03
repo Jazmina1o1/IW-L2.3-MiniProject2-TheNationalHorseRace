@@ -1,6 +1,6 @@
 console.log("Script Running");
 
-const changePosition = (horse, position) => (position <= 5 ? horse.style.setProperty('grid-column', position) : null);
+const changePosition = (horse, position) => (position <= 6 ? horse.style.setProperty('grid-column', position) : null);
 
 const horses = {
   blue: {
@@ -34,6 +34,18 @@ const magicButton = document.querySelector("#magic-button");
 const magicOutput = document.querySelector("#magic-result");
 const confetti = document.querySelector("#confetti");
 const colors = ["Blue", "Pink", "Brown", "Rainbow"];
+// The time it stops variable for the rainbow horse animation
+let thingAnimationTimeout;
+const getHorseDescription = (color) => color === "rainbow" ? "thing" : `${color} horse`;
+
+const animateThing = () => {
+  window.clearTimeout(thingAnimationTimeout);
+  horses.rainbow.horse.src = "img/thing.gif";
+  thingAnimationTimeout = window.setTimeout(() => {
+    horses.rainbow.horse.src = "img/thing-still.png";
+    thingAnimationTimeout = undefined;
+  }, 700);
+};
 
 // OnClick Functions Here
 const advance = (e) => {
@@ -41,18 +53,25 @@ const advance = (e) => {
   const horse = horses[color];
   horse.position += 1;
   changePosition(horse.horse, horse.position);
-  horse.horse.alt = `${color} horse at position ${horse.position} out of 5`;
+  horse.horse.alt = `${getHorseDescription(color)} at position ${horse.position} out of 6`;
+  if (color === "rainbow") {
+    animateThing();
+  }
   const displayColor = `${color[0].toUpperCase()}${color.slice(1)}`;
   checkWinner(horse.position, displayColor);
 };
 
 const restartRace = () => {
+  window.clearTimeout(thingAnimationTimeout);
+  thingAnimationTimeout = undefined;
   Object.entries(horses).forEach(([color, horse]) => {
+    //changes the display of it gif
     horse.position = 1;
     changePosition(horse.horse, horse.position);
-    horse.horse.alt = `${color} horse at position 1 out of 5`;
+    horse.horse.alt = `${getHorseDescription(color)} at position 1 out of 5`;
     horse.button.disabled = false;
   });
+  horses.rainbow.horse.src = "img/thing-still.png"; 
   winner.innerHTML = "";
   restartButton.style.display = "none";
   magicButton.disabled = false;
@@ -62,7 +81,7 @@ const restartRace = () => {
 
 // Check for a winner
 const checkWinner = (position, color) => {
-  if (position === 5) {
+  if (position === 6) {
     winner.innerHTML = `${color} is the Winner!`;
     Object.values(horses).forEach(({ button }) => {
       button.disabled = true;
@@ -91,10 +110,13 @@ const useMagicBoost = () => {
   const horse = horses[color];
   const oldPosition = horse.position;
   const newPosition = Math.min(horse.position + boost, 5);
-
+//  new kinda of the horse's position and the display
   horse.position = newPosition;
   changePosition(horse.horse, newPosition);
-  horse.horse.alt = `${color} horse at position ${newPosition} out of 5`;
+  horse.horse.alt = `${getHorseDescription(color)} at position ${newPosition} out of 5`;
+  if (color === "rainbow") {
+    animateThing();
+  }
   magicOutput.innerHTML = `${displayColor} +${newPosition - oldPosition}!`;
   checkWinner(newPosition, displayColor);
 };
