@@ -56,6 +56,10 @@ h1 {
   font-weight: bold;
 }
 
+button {
+  background-color: white;
+}
+
 #magic-button {
   background: linear-gradient(135deg, #ffd6ff, #caffbf, #a0c4ff);
   border: 2px solid #775da6;
@@ -93,12 +97,17 @@ h1 {
   flex-direction: column;
   gap: clamp(8px, 1.5vh, 16px);
   margin-top: clamp(6px, 1vh, 12px);
+  padding: clamp(12px, 3vw, 24px);
+  background: #ffffff;
+  border: 1px solid #161616;
+  border-radius: 22px;
+  box-shadow: 0 14px 36px rgb(52, 83, 55, 0.18);
 }
 
 .horse {
   width: 100%;
   display: flex;
-  align-items: end;
+  align-items: center;
   gap: clamp(6px, 1vw, 12px);
 }
 
@@ -111,6 +120,7 @@ h1 {
 }
 
 .track {
+  position: relative;
   min-width: 0;
   flex: 1;
   height: clamp(64px, 12vh, 110px);
@@ -118,7 +128,18 @@ h1 {
   align-items: end;
   grid-template-columns: repeat(5, 1fr);
   gap: 10px;
+  padding-right: 18px;
   border-bottom: 3px solid rgb(118, 48, 133);
+}
+
+.track::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -8px;
+  bottom: 0;
+  width: 18px;
+  background: conic-gradient(#000 25%, #fff 0 50%, #000 0 75%, #fff 0) 0 0 / 12px 12px;
 }
 
 button {
@@ -131,15 +152,45 @@ button {
   max-height: clamp(60px, 10vh, 96px);
   object-fit: contain;
   justify-self: center;
+  filter: drop-shadow(0 3px 2px rgb(35, 59, 47, 0.25));
+}
+
+#blue-button {
+  color: #fff;
+  background: #4386d1;
+  border-color: #2867ad;
+}
+
+#pink-button {
+  color: #662e4d;
+  background: #ffc5dc;
+  border-color: #e88bb3;
+}
+
+#brown-button {
+  color: #fff;
+  background: #927064;
+  border-color: #715448;
+}
+
+#rainbow-button {
+  color: #44335f;
+  background: linear-gradient(110deg, #ffc5c5, #ffe9a7, #c8efc5, #c4deff, #e6c8ff);
+  border-color: #b89acb;
 }
 
 #blue-button:hover {
   background-color: lightblue;
-} #pink-button:hover {
+}
+
+#pink-button:hover {
   background-color: pink;
-} #brown-button:hover {
+}
+
+#brown-button:hover {
   background-color: #91807e;
 }
+
 #rainbow-button:hover {
   background-color: violet;
 }
@@ -158,7 +209,6 @@ button {
 }
 
 #winner {
-  background-color: rgb(250, 232, 129);
   min-height: 0;
   font-size: clamp(1.5rem, 6vh, 4rem);
   margin-top: clamp(8px, 2vh, 20px);
@@ -214,62 +264,5 @@ button {
   100% {
     transform: scale(1);
     opacity: 1;
-  }
-}
-
-@media (max-height: 600px) {
-  .container {
-    padding-top: 6px;
-    padding-bottom: 6px;
-  }
-
-  h1 {
-    font-size: 1.75rem;
-  }
-
-  .controls {
-    margin: 4px 0;
-  }
-
-  .section {
-    gap: 5px;
-  }
-
-  .track {
-    height: 64px;
-  }
-
-  .track img {
-    max-height: 60px;
-  }
-
-  #winner {
-    font-size: 1.4rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .container {
-    padding-inline: 8px;
-  }
-
-  .controls {
-    width: 100%;
-  }
-
-  .control {
-    min-width: 0;
-  }
-
-  .horse {
-    gap: 4px;
-  }
-
-  .horse button {
-    flex-basis: 54px;
-  }
-
-  .track {
-    gap: 2px;
   }
 }
