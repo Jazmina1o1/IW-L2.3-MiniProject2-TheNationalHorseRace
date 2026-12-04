@@ -126,7 +126,7 @@ button {
   height: clamp(64px, 12vh, 110px);
   display: grid;
   align-items: end;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(10, 1fr);
   gap: 10px;
   padding-right: 18px;
   border-bottom: 3px solid rgb(118, 48, 133);
@@ -136,7 +136,7 @@ button {
   content: "";
   position: absolute;
   top: 0;
-  right: -8px;
+  right: 10%;
   bottom: 0;
   width: 18px;
   background: conic-gradient(#000 25%, #fff 0 50%, #000 0 75%, #fff 0) 0 0 / 12px 12px;

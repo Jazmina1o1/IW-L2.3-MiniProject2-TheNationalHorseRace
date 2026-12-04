@@ -1,6 +1,8 @@
 console.log("Script Running");
 
-const changePosition = (horse, position) => (position <= 6 ? horse.style.setProperty('grid-column', position) : null);
+const FINISH_POSITION = 9;
+const WIN_POSITION = 10;
+const changePosition = (horse, position) => (position <= WIN_POSITION ? horse.style.setProperty('grid-column', position) : null);
 
 const horses = {
   blue: {
@@ -53,7 +55,7 @@ const advance = (e) => {
   const horse = horses[color];
   horse.position += 1;
   changePosition(horse.horse, horse.position);
-  horse.horse.alt = `${getHorseDescription(color)} at position ${horse.position} out of 6`;
+  horse.horse.alt = `${getHorseDescription(color)} at position ${horse.position} out of ${WIN_POSITION}`;
   if (color === "rainbow") {
     animateThing();
   }
@@ -68,7 +70,7 @@ const restartRace = () => {
     //changes the display of it gif
     horse.position = 1;
     changePosition(horse.horse, horse.position);
-    horse.horse.alt = `${getHorseDescription(color)} at position 1 out of 5`;
+    horse.horse.alt = `${getHorseDescription(color)} at position 1 out of ${WIN_POSITION}`;
     horse.button.disabled = false;
   });
   horses.rainbow.horse.src = "img/thing-still.png"; 
@@ -81,7 +83,7 @@ const restartRace = () => {
 
 // Check for a winner
 const checkWinner = (position, color) => {
-  if (position === 6) {
+  if (position === WIN_POSITION) {
     winner.innerHTML = `${color} is the Winner!`;
     Object.values(horses).forEach(({ button }) => {
       button.disabled = true;
@@ -109,11 +111,11 @@ const useMagicBoost = () => {
   const displayColor = colors[randomHorse];
   const horse = horses[color];
   const oldPosition = horse.position;
-  const newPosition = Math.min(horse.position + boost, 5);
+  const newPosition = Math.min(horse.position + boost, WIN_POSITION);
 //  new kinda of the horse's position and the display
   horse.position = newPosition;
   changePosition(horse.horse, newPosition);
-  horse.horse.alt = `${getHorseDescription(color)} at position ${newPosition} out of 5`;
+  horse.horse.alt = `${getHorseDescription(color)} at position ${newPosition} out of ${WIN_POSITION}`;
   if (color === "rainbow") {
     animateThing();
   }
