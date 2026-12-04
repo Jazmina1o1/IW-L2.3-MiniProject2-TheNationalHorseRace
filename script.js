@@ -36,17 +36,114 @@ const magicButton = document.querySelector("#magic-button");
 const magicOutput = document.querySelector("#magic-result");
 const confetti = document.querySelector("#confetti");
 const colors = ["Blue", "Pink", "Brown", "Rainbow"];
-// The time it stops variable for the rainbow horse animation
-let thingAnimationTimeout;
-const getHorseDescription = (color) => color === "rainbow" ? "thing" : `${color} horse`;
+const getHorseDescription = (color) => `${color} horse`;
 
-const animateThing = () => {
-  window.clearTimeout(thingAnimationTimeout);
-  horses.rainbow.horse.src = "img/thing.gif";
-  thingAnimationTimeout = window.setTimeout(() => {
-    horses.rainbow.horse.src = "img/thing-still.png";
-    thingAnimationTimeout = undefined;
-  }, 700);
+const createGifHorseController = (horse) => {
+  let animation;
+  let animationQueue = [];
+  let queuedPosition = 1;
+  let stepWaiting = false;
+  const frameCanvas = document.createElement("canvas");
+  const frameContext = frameCanvas.getContext("2d");
+
+  const freeze = () => {
+    if (animation || animationQueue.length > 0) {
+      return;
+    }
+    if (!horse.complete || !horse.naturalWidth) {
+      horse.addEventListener("load", freeze, { once: true });
+      return;
+    }
+    if (!frameContext) {
+      throw new Error("Could not create a canvas to pause a horse GIF.");
+    }
+    frameCanvas.width = horse.naturalWidth;
+    frameCanvas.height = horse.naturalHeight;
+    frameContext.drawImage(horse, 0, 0);
+    horse.src = frameCanvas.toDataURL("image/png");
+  };
+
+  const runStep = () => {
+    const nextPosition = animationQueue[0];
+    if (nextPosition === undefined) {
+      freeze();
+      return;
+    }
+
+    if (!horse.complete || !horse.naturalWidth) {
+      if (!stepWaiting) {
+        waitForGif();
+      }
+      return;
+    }
+    if (horse.getAttribute("src") !== horse.dataset.runningSrc) {
+      if (!stepWaiting) {
+        waitForGif();
+      }
+      horse.src = horse.dataset.runningSrc;
+      return;
+    }
+
+    animationQueue.shift();
+    const startLeft = horse.getBoundingClientRect().left;
+    changePosition(horse, nextPosition);
+    const endLeft = horse.getBoundingClientRect().left;
+    animation = horse.animate(
+      [
+        { transform: `translateX(${startLeft - endLeft}px)` },
+        { transform: "translateX(0)" }
+      ],
+      { duration: 500, easing: "linear" }
+    );
+    animation.onfinish = () => {
+      animation.cancel();
+      animation = undefined;
+      runStep();
+    };
+  };
+
+  const waitForGif = () => {
+    stepWaiting = true;
+    horse.addEventListener("load", () => {
+      stepWaiting = false;
+      runStep();
+    }, { once: true });
+  };
+
+  const advanceTo = (position) => {
+    while (queuedPosition < position) {
+      queuedPosition += 1;
+      animationQueue.push(queuedPosition);
+    }
+    if (!animation && !stepWaiting) {
+      runStep();
+    }
+  };
+
+  const reset = () => {
+    if (animation) {
+      animation.cancel();
+      animation = undefined;
+    }
+    animationQueue = [];
+    queuedPosition = 1;
+    freeze();
+  };
+
+  if (horse.complete && horse.naturalWidth) {
+    freeze();
+  } else {
+    horse.addEventListener("load", freeze, { once: true });
+  }
+
+  return { advanceTo, reset };
+};
+
+const gifHorseControllers = {
+  blue: createGifHorseController(horses.blue.horse),
+  pink: createGifHorseController(horses.pink.horse),
+  brown: createGifHorseController(horses.brown.horse),
+  rainbow: createGifHorseController(horses.rainbow.horse)
 };
 
 // OnClick Functions Here
@@ -54,18 +151,17 @@ const advance = (e) => {
   const color = e.target.value;
   const horse = horses[color];
   horse.position += 1;
-  changePosition(horse.horse, horse.position);
-  horse.horse.alt = `${getHorseDescription(color)} at position ${horse.position} out of ${WIN_POSITION}`;
-  if (color === "rainbow") {
-    animateThing();
+  if (gifHorseControllers[color]) {
+    gifHorseControllers[color].advanceTo(horse.position);
+  } else {
+    changePosition(horse.horse, horse.position);
   }
+  horse.horse.alt = `${getHorseDescription(color)} at position ${horse.position} out of ${WIN_POSITION}`;
   const displayColor = `${color[0].toUpperCase()}${color.slice(1)}`;
   checkWinner(horse.position, displayColor);
 };
 
 const restartRace = () => {
-  window.clearTimeout(thingAnimationTimeout);
-  thingAnimationTimeout = undefined;
   Object.entries(horses).forEach(([color, horse]) => {
     //changes the display of it gif
     horse.position = 1;
@@ -73,7 +169,7 @@ const restartRace = () => {
     horse.horse.alt = `${getHorseDescription(color)} at position 1 out of ${WIN_POSITION}`;
     horse.button.disabled = false;
   });
-  horses.rainbow.horse.src = "img/thing-still.png"; 
+  Object.values(gifHorseControllers).forEach(({ reset }) => reset());
   winner.innerHTML = "";
   restartButton.style.display = "none";
   magicButton.disabled = false;
@@ -114,11 +210,12 @@ const useMagicBoost = () => {
   const newPosition = Math.min(horse.position + boost, WIN_POSITION);
 //  new kinda of the horse's position and the display
   horse.position = newPosition;
-  changePosition(horse.horse, newPosition);
-  horse.horse.alt = `${getHorseDescription(color)} at position ${newPosition} out of ${WIN_POSITION}`;
-  if (color === "rainbow") {
-    animateThing();
+  if (gifHorseControllers[color]) {
+    gifHorseControllers[color].advanceTo(newPosition);
+  } else {
+    changePosition(horse.horse, newPosition);
   }
+  horse.horse.alt = `${getHorseDescription(color)} at position ${newPosition} out of ${WIN_POSITION}`;
   magicOutput.innerHTML = `${displayColor} +${newPosition - oldPosition}!`;
   checkWinner(newPosition, displayColor);
 };
