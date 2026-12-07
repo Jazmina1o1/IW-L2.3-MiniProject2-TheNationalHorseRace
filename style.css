@@ -57,7 +57,45 @@ h1 {
 }
 
 button {
-  background-color: white;
+  appearance: none;
+  border: 1px solid #b8c8db;
+  border-radius: 12px;
+  padding: 10px 16px;
+  color: #334155;
+  background: linear-gradient(180deg, #f8fbff, #dce7f3);
+  box-shadow: 0 2px 5px rgb(15, 23, 42, 0.16);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease, opacity 160ms ease;
+}
+
+button:not(:disabled):hover {
+  color: #1e3a8a;
+  background: #dbeafe;
+  border-color: #3b82f6;
+  filter: none;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgb(15, 23, 42, 0.2);
+}
+
+button:not(:disabled):active {
+  transform: translateY(0);
+  box-shadow: 0 1px 3px rgb(15, 23, 42, 0.18);
+}
+
+button:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+button:disabled {
+  filter: grayscale(0.85);
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
 }
 
 #magic-button {
@@ -67,14 +105,16 @@ button {
 }
 
 #magic-button:hover {
-  filter: brightness(1.05);
-  transform: translateY(-1px);
+  color: #312e81;
+  background: linear-gradient(135deg, #f0abfc, #86efac, #60a5fa);
+  border-color: #7c3aed;
+  filter: saturate(1.35);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgb(119, 93, 166, 0.35);
 }
 
 #magic-button:disabled {
-  filter: grayscale(1);
-  opacity: 0.55;
-  transform: none;
+  filter: none;
 }
 
 #magic-result {
@@ -142,10 +182,6 @@ button {
   background: conic-gradient(#000 25%, #fff 0 50%, #000 0 75%, #fff 0) 0 0 / 12px 12px;
 }
 
-button {
-  background-color: white;
-}
-
 .track img {
   width: auto;
   max-width: 100%;
@@ -157,42 +193,62 @@ button {
 
 #blue-button {
   color: #fff;
-  background: #4386d1;
-  border-color: #2867ad;
+  background: #3f6f9f;
+  border-color: #315a83;
 }
 
 #pink-button {
-  color: #662e4d;
-  background: #ffc5dc;
-  border-color: #e88bb3;
+  color: #652d46;
+  background: #f3bdd1;
+  border-color: #df9db8;
 }
 
 #brown-button {
   color: #fff;
-  background: #927064;
-  border-color: #715448;
+  background: #3d3733;
+  border-color: #6f503d;
 }
 
 #rainbow-button {
-  color: #44335f;
-  background: linear-gradient(110deg, #ffc5c5, #ffe9a7, #c8efc5, #c4deff, #e6c8ff);
-  border-color: #b89acb;
+  color: #49365f;
+  background: linear-gradient(110deg, #f4c2c2, #f6e2ae, #c9e6c5, #c3d9f0, #ddc9ec);
+  border-color: #b6a2c9;
 }
 
-#blue-button:hover {
-  background-color: lightblue;
+#blue-button:not(:disabled):hover {
+  color: #fff;
+  background: #1d4ed8;
+  border-color: #1e40af;
 }
 
-#pink-button:hover {
-  background-color: pink;
+#pink-button:not(:disabled):hover {
+  color: #fff;
+  background: #db2777;
+  border-color: #be185d;
 }
 
-#brown-button:hover {
-  background-color: #91807e;
+#brown-button:not(:disabled):hover {
+  color: #fff;
+  background: #6b422d;
+  border-color: #52311f;
 }
 
-#rainbow-button:hover {
-  background-color: violet;
+#rainbow-button:not(:disabled):hover {
+  color: #312e81;
+  background: linear-gradient(110deg, #f472b6, #fbbf24, #34d399, #60a5fa, #a78bfa);
+  border-color: #7c3aed;
+}
+
+#blue-button:disabled,
+#pink-button:disabled,
+#brown-button:disabled,
+#rainbow-button:disabled,
+#magic-button:disabled {
+  color: #64748b;
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+  filter: none;
+  opacity: 1;
 }
 
 #blue-horse {
