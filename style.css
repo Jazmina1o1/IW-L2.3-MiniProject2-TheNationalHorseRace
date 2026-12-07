@@ -169,7 +169,7 @@ button:disabled {
   grid-template-columns: repeat(10, 1fr);
   gap: 10px;
   padding-right: 18px;
-  border-bottom: 3px solid rgb(118, 48, 133);
+  border-bottom: 3px solid rgb(94, 90, 95);
 }
 
 .track::after {
