@@ -27,6 +27,8 @@ const horses = {
   }
 };
 const winner = document.querySelector("#winner");
+const winnerReporter = document.querySelector("#winner-reporter");
+const raceOverlay = document.querySelector("#race-overlay");
 const restartButton = document.querySelector("#restart-button");
 const stepsButton = document.querySelector("#steps-button");
 const stepsOutput = document.querySelector("#steps");
@@ -171,7 +173,8 @@ const restartRace = () => {
   });
   Object.values(gifHorseControllers).forEach(({ reset }) => reset());
   winner.innerHTML = "";
-  restartButton.style.display = "none";
+  winnerReporter.hidden = true;
+  raceOverlay.hidden = true;
   magicButton.disabled = false;
   confetti.innerHTML = "";
   magicOutput.innerHTML = "";
@@ -181,11 +184,12 @@ const restartRace = () => {
 const checkWinner = (position, color) => {
   if (position === WIN_POSITION) {
     winner.innerHTML = `${color} is the Winner!`;
+    winnerReporter.hidden = false;
     Object.values(horses).forEach(({ button }) => {
       button.disabled = true;
     });
     magicButton.disabled = true;
-    restartButton.style.display = "block";
+    raceOverlay.hidden = false;
     createConfetti();
   }
 };

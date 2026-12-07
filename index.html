@@ -41,9 +41,17 @@
           <button id="rainbow-button" value="rainbow" aria-label="Advance rainbow horse">Run!</button>
           <div class="track"><img id="rainbow-horse" crossorigin="anonymous" src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3d3FyOHlhamlwbXg4ZGZiaGIzNXM2MmR3bzcyejN2ZzBmNHRtcjNkayZlcD12MV9zdGlja2Vyc19yZWxhdGVkJmN0PXM/Xc9vtxl4hGYzy7dYLu/giphy.gif" data-running-src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3d3FyOHlhamlwbXg4ZGZiaGIzNXM2MmR3bzcyejN2ZzBmNHRtcjNkayZlcD12MV9zdGlja2Vyc19yZWxhdGVkJmN0PXM/Xc9vtxl4hGYzy7dYLu/giphy.gif" alt="rainbow horse at position 1 out of 7" aria-live="polite" aria-atomic="true" /></div>
         </div>
+        <div id="race-overlay" class="race-overlay" hidden>
+          <button id="restart-button">Restart Game</button>
+        </div>
       </div>
-      <div id="winner" aria-live="assertive" aria-atomic="true"></div>
-      <button id="restart-button" style="display: none">Restart Game</button>
+      <div id="winner-reporter" class="winner-reporter" hidden>
+        <img class="reporter-image" src="img/fyodor.png" alt="Fyodor, the race winner reporter" />
+        <div class="reporter-copy">
+          <p class="reporter-kicker"><span aria-hidden="true">🎙️</span> Finish-line report</p>
+          <div id="winner" aria-live="assertive" aria-atomic="true"></div>
+        </div>
+      </div>
       <div id="confetti" aria-hidden="true"></div>
     </div>
 
